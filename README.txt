@@ -4,7 +4,7 @@
 
 Live Preview at: https://githubprofileveiwer.netlify.app/
 
-A simple and responsive web application that allows users to search for any GitHub
+A simple and responsive web application with that allows users to search for any GitHub
 username and view their profile details along with their public repositories. The 
 application fetches real-time data using the GitHub API and displays it in a clean 
 and user-friendly interface.
@@ -27,6 +27,8 @@ Display user repositories with useful details
 Responsive and clean UI
 Real-time data fetching from GitHub API
 Debounced search to reduce unnecessary API calls
+Dockerized production build using multi-stage Docker setup
+Lightweight Nginx container for serving the React build
 
 =================================
           Tech Stack
@@ -37,6 +39,8 @@ JavaScript
 Tailwind CSS
 GitHub REST API
 Lucide React Icons
+Docker
+Nginx
 
 =================================
        Project Structure
@@ -67,6 +71,19 @@ Install dependencies:
 npm install
 Run the development server:
 npm run dev
+
+=================================
+          Docker Setup
+=================================
+
+Build the Docker image:
+
+docker build -t github-profile-viewer .
+Run the container:
+docker run -p 5173:80 github-profile-viewer
+
+Open in browser:
+http://localhost:5173
 
 =================================
        GitHub API Used
